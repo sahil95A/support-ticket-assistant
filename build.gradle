@@ -29,6 +29,8 @@ dependencies {
 		implementation 'org.springframework.ai:spring-ai-starter-model-google-genai-embedding'
 		implementation 'org.springframework.ai:spring-ai-starter-vector-store-pgvector'
 		runtimeOnly 'org.postgresql:postgresql'
+	compileOnly 'org.projectlombok:lombok'
+	annotationProcessor 'org.projectlombok:lombok'
 
 	testImplementation 'org.springframework.boot:spring-boot-starter-webmvc-test'
 	testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
