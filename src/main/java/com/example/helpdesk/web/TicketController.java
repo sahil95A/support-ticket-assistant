@@ -10,23 +10,28 @@ import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Sort;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
+import com.example.helpdesk.service.TicketProcessor;
 
 @RestController
 @RequestMapping("/tickets")
 public class TicketController {
 
     private final TicketService service;
+    private final TicketProcessor processor;
 
-    public TicketController(TicketService service) {
+    public TicketController(TicketService service, TicketProcessor processor) {
         this.service = service;
+        this.processor = processor;
     }
 
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
     public TicketResponse create(@Valid @RequestBody CreateTicketRequest request) {
         Ticket ticket = service.create(request.customerEmail(), request.subject(), request.body());
-        return TicketResponse.from(ticket);
+        processor.process(ticket.getId());
+        return TicketResponse.from(service.get(ticket.getId()));
     }
+
 
     @GetMapping("/{id}")
     public TicketResponse get(@PathVariable Long id) {

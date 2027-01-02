@@ -6,6 +6,7 @@ import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+import com.example.helpdesk.ai.Triage;
 
 @Service
 public class TicketService {
@@ -35,5 +36,16 @@ public class TicketService {
     @Transactional(readOnly = true)
     public Page<Ticket> search(TicketStatus status, Priority priority, Pageable pageable) {
         return tickets.search(status, priority, pageable);
+    }
+    @Transactional
+    public void saveTriage(Long id, Triage triage) {
+        Ticket ticket = get(id);
+        ticket.classify(triage.category(), triage.priority());
+    }
+
+    @Transactional
+    public void sendToHuman(Long id) {
+        Ticket ticket = get(id);
+        ticket.moveTo(TicketStatus.NEEDS_HUMAN);
     }
 }
